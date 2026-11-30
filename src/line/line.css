@@ -1,0 +1,22 @@
+/* Wally's lines: every word ends up ink, *emphasis* ends up accent. */
+.line {
+  --c-key: var(--text);
+  --c-connector: var(--text);
+}
+.line .hero-anim {
+  display: contents;
+}
+.line .word {
+  white-space: nowrap;
+}
+.line .em {
+  --ink: var(--accent);
+}
+
+/* waiting to speak: the words are already placed, just not inked / not shown */
+.line[data-wait='fill'] .tt {
+  color: var(--light);
+}
+.line[data-wait='fade'] .tt {
+  opacity: 0;
+}
