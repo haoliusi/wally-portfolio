@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "jiggicons": { "command": "npx", "args": ["-y", "jiggicons", "mcp"] }
+  }
+}

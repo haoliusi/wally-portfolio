@@ -1,0 +1,81 @@
+/* Allo is a commercial font: the file lives in /fonts (git-ignored). See README. */
+@font-face {
+  font-family: 'Allo';
+  src: url('../../fonts/Allo-Medium.otf') format('opentype');
+  /* one file serves every weight so the browser never fakes a bold */
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-hero: 'Allo', 'Inter', system-ui, sans-serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-hero);
+  font-weight: 500;
+  font-synthesis: none;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid #5b3fd9;
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The stage: full-bleed background, a 1440 × 900 design frame centred in it */
+.stage {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.frame {
+  position: relative;
+  max-width: 1440px;
+  min-height: 900px;
+  margin: 0 auto;
+}
+
+@media (max-width: 720px) {
+  .frame {
+    min-height: 100vh;
+  }
+}

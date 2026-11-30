@@ -1,0 +1,148 @@
+/*
+ * Animation layer. Every design sets:
+ *   --c-connector  grey for glue words
+ *   --c-key        ink for key words
+ * and the engine sets --light (the un-inked grey) on .hero-anim.
+ *
+ * Token markup:  [data-chip]? > .tok[data-role] > .tt > .ch*
+ * Everything animates with fill-mode "backwards": the start state is held
+ * during the delay, and when the animation ends the element simply falls back
+ * to its real (Figma) style. So the end state is always the design.
+ */
+
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #121212;
+}
+
+.tok {
+  white-space: nowrap;
+  color: var(--ink);
+}
+.tok[data-role='connector'] {
+  --ink: var(--c-connector);
+}
+.tok[data-role='key'] {
+  --ink: var(--c-key);
+}
+/* tag tokens inherit --ink from their chip, which the design colours */
+
+.tt {
+  display: inline-block;
+}
+
+/* Animations never block the page */
+.hero-anim .tok,
+.hero-anim .tt,
+.hero-anim .ch {
+  pointer-events: none;
+}
+
+/* ---------- A1 · letter by letter fill ---------- */
+[data-anim='a1']:not([data-final]) .ch {
+  animation: ink-in var(--cdur) ease-out var(--d) backwards;
+}
+
+/* ---------- A2 · word by word fill ---------- */
+[data-anim='a2']:not([data-final]) .tt {
+  animation: ink-in var(--dur) ease-out var(--d) backwards;
+}
+
+@keyframes ink-in {
+  from {
+    color: var(--light);
+  }
+}
+
+/* ---------- A3 · soft gradient sweep ---------- */
+[data-anim='a3']:not([data-ready]):not([data-final]) .tt {
+  color: var(--light);
+}
+[data-anim='a3'][data-ready]:not([data-final]) .tt {
+  --edge: 140px;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    var(--ink) 0,
+    var(--ink) var(--w),
+    var(--light) calc(var(--w) + var(--edge))
+  );
+  background-size: calc(var(--w) * 2 + var(--edge)) 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: sweep var(--dur) linear var(--d) backwards;
+}
+@keyframes sweep {
+  from {
+    background-position: calc(-1 * (var(--w) + var(--edge))) 0;
+  }
+}
+
+/* ---------- Accent (A group): after the fill, tags get their colour / mark ---------- */
+[data-anim^='a']:not([data-final]) [data-chip] {
+  animation: chip-in var(--acc-dur) cubic-bezier(0.2, 0.7, 0.2, 1) var(--acc-d) backwards;
+}
+[data-anim^='a']:not([data-final]) [data-chip] .chip-icon {
+  animation: icon-in var(--acc-dur) cubic-bezier(0.2, 0.7, 0.2, 1) var(--acc-d) backwards;
+}
+@keyframes chip-in {
+  from {
+    --ink: var(--c-key);
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+@keyframes icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* ---------- B1 · word fade up ---------- */
+[data-anim='b1']:not([data-final]) .tok:not([data-chip] .tok) .tt,
+[data-anim='b1']:not([data-final]) [data-chip] {
+  animation: rise var(--dur) cubic-bezier(0.2, 0.7, 0.2, 1) var(--d) backwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.28em);
+  }
+}
+
+/* ---------- B2 · typing ---------- */
+[data-anim='b2'] .ch[data-h],
+[data-anim='b2'] [data-chip][data-h] {
+  visibility: hidden;
+}
+.ch {
+  position: relative;
+}
+.caret {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: baseline;
+}
+.caret::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  bottom: -0.12em;
+  width: 0.065em;
+  height: 1.05em;
+  border-radius: 1px;
+  background: var(--c-key);
+  animation: caret-blink 1s steps(1) 0.45s infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
