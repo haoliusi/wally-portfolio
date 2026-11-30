@@ -1,0 +1,150 @@
+/* D4 · Card stage — Figma node 4:117 (1440 × 900).
+   Figma uses Inter; Allo Medium measures within 1–3% at the same sizes, so only the
+   speech line (+0.4px) and the name (SemiBold 30 → 31px) are nudged to keep widths. */
+.d4 {
+  --c-connector: #999;
+  --c-key: #121212;
+  background: #edede9;
+  color: #121212;
+}
+
+.d4-frame {
+  padding: 187px 0 0 430px;
+}
+
+/* Wally says */
+.d4-says {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.d4-wally {
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+.d4-speech {
+  font-size: 28.4px;
+  line-height: 1.25;
+}
+
+/* Profile card */
+.d4-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 580px;
+  margin-top: 40px; /* 283 − 187 − 56 */
+  padding: 40px 44px;
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+}
+
+.d4-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.d4-photo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background: #dbdbd6;
+  color: #999;
+  font-size: 20px;
+  line-height: 1;
+}
+.d4-name {
+  margin: 0;
+  font: inherit;
+  font-size: 31px;
+  line-height: 1.25;
+}
+.d4-role {
+  margin-top: 2px;
+  color: #999;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.d4-sentence {
+  width: 100%;
+  font-size: 32px;
+  /* Figma: 38.4px rows + 4.48px row gap */
+  line-height: 1.3275;
+  /* line box half-leading offsets */
+  margin: -2.24px 0;
+}
+
+.d4-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: #e5e5e0;
+}
+
+.d4-previously {
+  color: #999;
+  font-size: 17px;
+  line-height: 1.25;
+  word-spacing: 0.25em; /* Figma uses double spaces around the dots */
+}
+
+.d4-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.d4-option {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #f2f2f0;
+  color: #121212;
+  font-size: 17px;
+  line-height: 1.25;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease;
+}
+.d4-option:hover {
+  transform: translateY(-1px);
+  background: #e9e9e5;
+}
+.d4-option--primary,
+.d4-option--primary:hover {
+  background: #121212;
+  color: #fff;
+}
+
+@media (max-width: 720px) {
+  .d4-frame {
+    padding: 120px 20px 56px;
+  }
+  .d4-says {
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .d4-wally {
+    width: 44px;
+    height: 44px;
+  }
+  .d4-speech {
+    font-size: 22px;
+    padding-top: 6px;
+  }
+  .d4-card {
+    width: 100%;
+    margin-top: 28px;
+    padding: 28px 24px;
+    border-radius: 28px;
+  }
+  .d4-sentence {
+    font-size: 26px;
+  }
+}
