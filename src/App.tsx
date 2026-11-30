@@ -35,8 +35,8 @@ export default function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
-      const el = e.target as HTMLElement
-      if (el.closest('input, textarea, select, [contenteditable]')) return
+      const el = e.target instanceof Element ? e.target : null
+      if (el?.closest('input, textarea, select, [contenteditable]')) return
       const k = e.key.toLowerCase()
       const n = Number(e.key)
       if (n >= 1 && n <= DESIGN_IDS.length) {
