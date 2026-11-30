@@ -96,10 +96,12 @@
     border-color: transparent;
   }
 }
+/* icons wait as faint grey placeholders (no empty holes in the sentence) */
 @keyframes icon-in {
   from {
-    opacity: 0;
-    transform: scale(0.6);
+    opacity: 0.22;
+    filter: grayscale(1);
+    transform: scale(0.85);
   }
 }
 
