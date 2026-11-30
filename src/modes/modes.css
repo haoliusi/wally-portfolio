@@ -1,0 +1,361 @@
+/* ───────── shared ───────── */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.options:focus {
+  outline: none;
+}
+/* forward options wait until the line is said; their space is kept so nothing jumps */
+.opt {
+  transition: opacity 0.35s var(--ease), background-color 0.15s, color 0.15s;
+}
+.opt:not([data-shown]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ───────── Lead ───────── */
+.lead-tint {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--lead-tint);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s var(--ease);
+}
+.lead-tint[data-on] {
+  opacity: 1;
+}
+/* Figma: centred column, Wally 118×122, 20px gaps, line 28px, Skip below */
+.lead {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+  animation: fade-in 0.5s var(--ease) both;
+}
+.lead > * {
+  pointer-events: auto;
+}
+.lead-line {
+  max-width: 640px;
+  font-size: 28px;
+  line-height: normal;
+}
+.lead-outline {
+  margin-top: -8px;
+  font-size: 16px;
+  color: var(--grey);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.lead-outline[data-shown] {
+  opacity: 1;
+}
+.lead-options {
+  justify-content: center;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ───────── Guide ───────── */
+.spotlight {
+  position: fixed;
+  z-index: 20;
+  border-radius: 32px;
+  box-shadow: 0 0 0 200vmax rgba(48, 36, 20, 0.07);
+  pointer-events: none;
+  transition: top 0.35s var(--ease), left 0.35s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease);
+  animation: fade-in 0.6s var(--ease) both;
+}
+/* Figma: text right-aligned, 20px from Wally (118×88), 42px from the right edge */
+.guide {
+  position: fixed;
+  z-index: 40;
+  top: var(--top);
+  right: calc(max(0px, (100vw - 1440px) / 2) + var(--gutter));
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: top 0.3s var(--ease);
+  animation: fade-in 0.4s var(--ease) both;
+}
+.guide-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 320px;
+  text-align: right;
+}
+.tp {
+  line-height: normal;
+}
+.tp-prev,
+.tp-next {
+  min-height: 15px;
+  font-size: 12px;
+  color: var(--faint);
+}
+.tp-now {
+  font-size: 20px;
+}
+.guide-options {
+  justify-content: flex-end;
+}
+.guide .chip,
+.colead .chip,
+.chat .chip {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* ───────── Co-Lead ───────── */
+/* Figma: 389px between the two cards, caption centred, the cards peek in */
+.gap {
+  min-height: 389px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+.colead {
+  position: relative;
+  z-index: 25; /* above the Guide spotlight wash */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fade-in 0.5s var(--ease) both;
+}
+.colead-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+}
+.colead-line {
+  font-size: 28px;
+  line-height: normal;
+}
+
+/* ───────── Idle ───────── */
+/* Figma: Wally 23px from the right, 31px from the bottom; "⌘K Ask Wally" to his left */
+.dock {
+  position: fixed;
+  z-index: 50;
+  right: 23px;
+  bottom: 31px;
+  display: flex;
+  align-items: center;
+  animation: fade-in 0.5s var(--ease) both;
+}
+.dock-wally {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 24px;
+}
+
+/* ───────── Ask Wally ───────── */
+.chat {
+  position: fixed;
+  z-index: 60;
+  right: 24px;
+  top: 24px;
+  bottom: 140px;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #f6f5f2;
+  box-shadow: 0 12px 48px rgba(48, 36, 20, 0.14);
+  animation: chat-in 0.35s var(--ease) both;
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chat-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: inherit;
+  color: var(--grey);
+}
+.tour-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--chip);
+}
+.tour-card-text {
+  font-size: 16px;
+}
+.tour-card-actions,
+.tour-card-jump,
+.chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chat-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 4px 2px;
+}
+.chat-q {
+  font-size: 16px;
+  color: var(--grey);
+}
+.chat-a {
+  display: grid;
+  gap: 12px;
+}
+.chat-line {
+  font-size: 20px;
+  line-height: 1.35;
+}
+.chat-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+}
+.chat-input::placeholder {
+  color: var(--grey);
+}
+.chat-input:focus {
+  outline: none;
+}
+.chat-form:focus-within {
+  border-top-color: var(--text);
+}
+.chat .chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ───────── phones ───────── */
+@media (max-width: 767px) {
+  .lead-line {
+    font-size: 22px;
+  }
+  /* Guide becomes a bottom drawer */
+  .guide {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    background: var(--bg);
+    box-shadow: 0 -8px 32px rgba(48, 36, 20, 0.1);
+    animation: drawer-in 0.35s var(--ease) both;
+  }
+  .guide-text {
+    align-items: flex-start;
+    text-align: left;
+    max-width: none;
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+  }
+  .tp-prev {
+    display: none;
+  }
+  .tp-now {
+    font-size: 18px;
+  }
+  .guide-options {
+    justify-content: flex-start;
+  }
+  .gap {
+    min-height: 280px;
+  }
+  .colead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .colead-line {
+    font-size: 20px;
+  }
+  .dock {
+    right: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .chat {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: 72vh;
+    min-height: 50vh;
+  }
+}
+@keyframes drawer-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead,
+  .guide,
+  .colead,
+  .dock,
+  .chat,
+  .spotlight {
+    animation: none !important;
+  }
+  .lead-tint,
+  .page,
+  .opt,
+  .guide,
+  .spotlight,
+  .lead-outline {
+    transition: none !important;
+  }
+}

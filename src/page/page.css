@@ -1,0 +1,107 @@
+.page {
+  transition: opacity 0.6s var(--ease);
+}
+/* Lead: the page steps back while Wally has the stage */
+.page[data-dim] {
+  opacity: 0.07;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.hero-in {
+  width: min(840px, 100% - 32px);
+  margin: 0 auto;
+}
+.hero-name {
+  margin: 0 0 16px;
+  font-size: 64px;
+  font-weight: inherit;
+  line-height: 1;
+}
+.hero-sub {
+  font-size: 28px;
+  color: var(--grey);
+}
+
+/* Figma: 840 × 656 cards, radius 20, #f2f2f2 (warm here) */
+.card {
+  display: block;
+  width: min(840px, 100% - 32px);
+  margin: 0 auto;
+  padding: 48px;
+  border-radius: 20px;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+}
+.about {
+  min-height: 656px;
+}
+.card-title {
+  display: block;
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: inherit;
+}
+.card-body {
+  max-width: 560px;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--grey);
+}
+
+.work {
+  width: min(840px, 100% - 32px);
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+.work-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: inherit;
+}
+.work-card {
+  width: 100%;
+  min-height: 440px;
+}
+.work-card:hover .card-title {
+  color: var(--accent);
+}
+
+.contact {
+  min-height: 360px;
+}
+.contact-links {
+  display: flex;
+  gap: 24px;
+  font-size: 20px;
+}
+.contact-links a {
+  color: var(--grey);
+  text-decoration: none;
+}
+.contact-links a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 28px;
+  }
+  .about {
+    min-height: 420px;
+  }
+  .work-card {
+    min-height: 260px;
+  }
+  .hero-name {
+    font-size: 44px;
+  }
+  .hero-sub {
+    font-size: 20px;
+  }
+}

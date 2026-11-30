@@ -1,0 +1,61 @@
+/*
+ * Portfolio tokens. One weight (Allo Medium), hierarchy by colour only:
+ * grey = secondary, ink = the point.
+ * Figma frames are white; the site uses a warm grey, so the greys below are
+ * the Figma values shifted warm to keep the same contrast steps.
+ */
+.site {
+  --bg: #edebe7; /* warm grey page */
+  --card: #e3e0da; /* Figma #f2f2f2 cards, one step darker than the page */
+  --text: #020203; /* Figma portfolio/text-primary */
+  --grey: #99958e; /* Figma #999 — Skip, ⌘K Ask Wally */
+  --faint: #c4c0b8; /* Figma #d9d9d9 — teleprompter prev / next */
+  --chip: rgba(0, 0, 0, 0.05); /* Skip / option background */
+  --chip-hover: rgba(0, 0, 0, 0.09);
+  --accent: #6e4fe0; /* emphasis colour: a deeper Wally purple */
+  --wally: #b9a6ff; /* Wally purple */
+  --lead-tint: rgba(185, 166, 255, 0.12);
+  --light: #c9c5be; /* un-inked word colour for the fill animation */
+
+  --font: 'Allo', 'Inter', system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gutter: 42px; /* Wally's distance from the right edge (Figma: 1440 − 1398) */
+
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+html:has(.site) {
+  background: #edebe7;
+}
+
+.site ::selection {
+  background: var(--wally);
+}
+
+/* Shared chip button (Figma "Skip" / "⌘K Ask Wally") */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--chip);
+  color: var(--grey);
+  font-size: 16px;
+  line-height: normal;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+.chip:hover {
+  background: var(--chip-hover);
+  color: var(--text);
+}
+/* the move Wally recommends is ink, the rest stays grey */
+.chip[data-primary] {
+  color: var(--text);
+}
