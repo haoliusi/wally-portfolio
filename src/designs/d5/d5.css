@@ -1,0 +1,212 @@
+/* D5 · Aura presence — Figma node 4:160 (1440 × 900). Figma uses Geist; re-fit for Allo. */
+.d5 {
+  --c-connector: #8c8c8c;
+  --c-key: #121212;
+  background: #f6f5f3;
+  color: #121212;
+}
+
+.d5-frame {
+  padding: 160px 0 0 120px;
+}
+
+/* Wally: aura + line face (Figma placeholders, used as-is) */
+.d5-presence {
+  position: absolute;
+  /* aura ellipse is 820 × 760 at (760,120); its blurred SVG is 1000 × 940 */
+  left: 670px;
+  top: 30px;
+  width: 1000px;
+  height: 940px;
+  pointer-events: none;
+}
+.d5-aura {
+  width: 100%;
+  height: 100%;
+}
+.d5-face {
+  position: absolute;
+  left: 420px; /* face at (1090,430) */
+  top: 400px;
+  width: 160px;
+  height: 120px;
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.d5-sentence {
+  position: relative;
+  width: 720px;
+  /* Figma: Geist 54px (Semibold keys / Regular rest). Allo Medium runs wider; 52px keeps Figma's line breaks */
+  font-size: var(--d5-size, 52px);
+  /* Figma: 62.1px rows + 6.48px row gap */
+  line-height: 68.48px;
+  margin-top: -3.19px; /* half-leading */
+}
+
+/* Objects: coordinates relative to (116, 526) in the Figma frame */
+.d5-objects-wrap {
+  position: absolute;
+  left: 116px;
+  top: 526px;
+  width: 650px;
+  height: 230px;
+}
+.d5-objects {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.d5-object {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 24px;
+}
+.d5-wiggle {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.d5-object:hover .d5-wiggle,
+.d5-object:focus-visible .d5-wiggle {
+  animation: d5-wiggle 520ms ease-in-out;
+}
+@keyframes d5-wiggle {
+  20% {
+    transform: rotate(-4deg);
+  }
+  45% {
+    transform: rotate(3.5deg);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+  90% {
+    transform: rotate(0.8deg);
+  }
+}
+
+.d5-shape {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.d5-label {
+  position: absolute;
+  padding: 9px 16px 10px;
+  border-radius: 999px;
+  background: #121212;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* See the work: 160 × 170, r26, rotated 8° — centre (207.4, 655.3) */
+.d5-object--work {
+  left: 11.4px;
+  top: 44.3px;
+  width: 160px;
+  height: 170px;
+}
+.d5-object--work .d5-shape {
+  border-radius: 26px;
+  background: linear-gradient(90deg, #ffb48a, #fff);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  transform: rotate(8deg);
+}
+.d5-object--work .d5-label {
+  left: 93px;
+  top: -18px;
+  transform: translate(-50%, -50%) rotate(-4.8deg);
+}
+
+/* Who's Hao?: 150px circle at (360,580); its SVG carries the shadow */
+.d5-object--who {
+  left: 244px;
+  top: 54px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+.d5-object--who .d5-shape {
+  inset: auto;
+  left: -24px;
+  top: -14px;
+  width: 198px;
+  height: 198px;
+  max-width: none;
+}
+.d5-object--who .d5-label {
+  left: 10px;
+  top: -22px;
+}
+
+/* Say hi: 190 × 90 pill rotated −10° — centre (661.4, 637.8) */
+.d5-object--hi {
+  left: 450.4px;
+  top: 66.8px;
+  width: 190px;
+  height: 90px;
+  border-radius: 45px;
+}
+.d5-object--hi .d5-shape {
+  border-radius: 45px;
+  background: linear-gradient(90deg, #9ee0a9, #fff);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  transform: rotate(-10deg);
+}
+.d5-object--hi .d5-label {
+  left: 41.8px;
+  top: 19.3px;
+  transform: translate(-50%, -50%) rotate(6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d5-object:hover .d5-wiggle,
+  .d5-object:focus-visible .d5-wiggle {
+    animation: none;
+  }
+  .d5-face {
+    transition: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .d5-frame {
+    padding: 120px 24px 48px;
+  }
+  .d5-presence {
+    left: auto;
+    right: -180px;
+    top: 470px;
+    transform: scale(0.55);
+    transform-origin: top right;
+  }
+  .d5-sentence {
+    width: auto;
+    font-size: clamp(28px, 8.4vw, 36px);
+    line-height: 1.27;
+    margin-top: 0;
+  }
+  .d5-objects-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 325px;
+    height: 125px;
+    margin-top: 56px;
+  }
+  .d5-objects {
+    width: 650px;
+    height: 230px;
+    transform: scale(0.5);
+    transform-origin: top left;
+  }
+  .d5-label {
+    font-size: 22px;
+  }
+}
