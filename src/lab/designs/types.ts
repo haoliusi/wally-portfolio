@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { Token } from '../engine/script'
+import type { Token } from '../../engine/script'
 import type { DesignId } from '../route'
 
 export interface DesignProps {

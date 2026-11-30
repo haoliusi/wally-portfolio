@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { AnimId } from './engine/timing'
+import type { AnimId } from '../engine/timing'
 
 export const DESIGN_IDS = ['d1', 'd2', 'd4', 'd5'] as const
 export type DesignId = (typeof DESIGN_IDS)[number]
@@ -21,16 +21,16 @@ export const featuredIndex = (r: Route) => FEATURED.findIndex((f) => f.design ==
 
 const DEFAULT: Route = FEATURED[0]
 
-/** "#/d2/a3" <-> { design: 'd2', anim: 'a3' } */
+/** "#/lab/d2/a3" <-> { design: 'd2', anim: 'a3' }. Old "#/d2/a3" links still parse. */
 export function parseHash(hash: string): Route | null {
-  const [, d, a] = hash.replace(/^#/, '').split('/')
+  const [, d, a] = hash.replace(/^#/, '').replace(/^\/lab/, '').split('/')
   if (DESIGN_IDS.includes(d as DesignId) && ANIM_IDS.includes(a as AnimId)) {
     return { design: d as DesignId, anim: a as AnimId }
   }
   return null
 }
 
-export const toHash = (r: Route) => `#/${r.design}/${r.anim}`
+export const toHash = (r: Route) => `#/lab/${r.design}/${r.anim}`
 
 export function useRoute() {
   const [route, setRoute] = useState<Route>(() => parseHash(location.hash) ?? DEFAULT)

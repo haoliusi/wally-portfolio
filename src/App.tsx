@@ -1,102 +1,96 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { HeroAnim } from './engine/HeroAnim'
-import { useReducedMotion } from './engine/useReducedMotion'
-import { FEATURED, featuredIndex, useRoute } from './route'
-import { useTuning } from './tuning'
-import { DESIGNS } from './designs'
-import { Toolbar } from './ui/Toolbar'
+import { useEffect, useRef, useState } from 'react'
+import { getBeat, plain } from './choreo/model'
+import { Tour, useTour } from './choreo/Tour'
+import { DevPanel } from './dev/DevPanel'
+import { ChatPanel } from './modes/ChatPanel'
+import { Guide } from './modes/Guide'
+import { IdleDock } from './modes/Idle'
+import { Lead } from './modes/Lead'
+import { handFocus, primaryOf } from './modes/Options'
+import { Page } from './page/Page'
+import { Settings } from './settings'
+import './modes/modes.css'
 
 export default function App() {
-  const [route, go] = useRoute()
-  const [tune, setTune] = useTuning()
-  const reduced = useReducedMotion()
-  const [run, setRun] = useState(0)
-  const [skipped, setSkipped] = useState(false)
-  const [barVisible, setBarVisible] = useState(true)
-  const [toast, setToast] = useState<string | null>(null)
-  const toastTimer = useRef(0)
+  return (
+    <Settings>
+      <Tour>
+        <Site />
+      </Tour>
+    </Settings>
+  )
+}
 
-  const replay = useCallback(() => {
-    setSkipped(false)
-    setRun((r) => r + 1)
+const DEV_KEY = 'wally.devOpen'
+
+function Site() {
+  const { state, dispatch, act } = useTour()
+  const [thinking, setThinking] = useState(false)
+  const [dev, setDev] = useState(() => localStorage.getItem(DEV_KEY) === '1')
+  const dock = useRef<HTMLButtonElement>(null)
+  const ref = useRef(state)
+  ref.current = state
+
+  useEffect(() => localStorage.setItem(DEV_KEY, dev ? '1' : '0'), [dev])
+
+  // The tour starts at the top of the page.
+  useEffect(() => {
+    history.scrollRestoration = 'manual'
+    window.scrollTo(0, 0)
   }, [])
-  const skip = useCallback(() => setSkipped(true), [])
 
-  // any change of design / animation / tuning starts a fresh run
-  useEffect(replay, [route.design, route.anim, tune, replay])
-
-  const onAction = useCallback((label: string) => {
-    setToast(`「${label}」— coming soon`)
-    window.clearTimeout(toastTimer.current)
-    toastTimer.current = window.setTimeout(() => setToast(null), 1800)
-  }, [])
-
-  // keyboard: 1–3 featured combo · ←/→ cycle featured · R replay · Esc skip · H hide toolbar
+  // Keyboard: Enter next · Esc step back / close · ⌘K Ask Wally · ` dev panel
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      const el = e.target instanceof Element ? e.target : null
-      if (el?.closest('input, textarea, select, [contenteditable]')) return
-      const k = e.key.toLowerCase()
-      const n = Number(e.key)
-      if (n >= 1 && n <= FEATURED.length) {
-        go(FEATURED[n - 1])
-      } else if (k === 'arrowright' || k === 'arrowleft') {
-        const i = featuredIndex(route)
-        const step = k === 'arrowright' ? 1 : -1
-        const next = i === -1 ? 0 : (i + step + FEATURED.length) % FEATURED.length
-        go(FEATURED[next])
-      } else if (k === 'r') replay()
-      else if (k === 'escape') skip()
-      else if (k === 'h') setBarVisible((v) => !v)
-      else return
+      const s = ref.current
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        dispatch({ type: 'chat', open: !s.chat })
+        return
+      }
+      const t = e.target instanceof Element ? e.target : null
+      if (e.key === 'Escape') {
+        if (s.chat) dispatch({ type: 'chat', open: false })
+        else if (s.mode !== 'idle') dispatch({ type: 'demote' })
+        return
+      }
+      if (t?.closest('input, textarea, select, [contenteditable]')) return
+      if (e.key === '`') return setDev((d) => !d)
+      if (e.key !== 'Enter' || e.metaKey || e.ctrlKey || e.altKey) return
+      if (t?.closest('button, a') || s.mode === 'idle') return
       e.preventDefault()
+      if (!s.lineDone) return dispatch({ type: 'rush' })
+      if (s.aside) return dispatch({ type: 'clearAside' })
+      const o = primaryOf(getBeat(s.beat).options)
+      handFocus()
+      if (o) act(o)
+      else dispatch({ type: 'next' })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [go, route, replay, skip])
+  }, [dispatch, act])
 
-  const def = DESIGNS[route.design]
+  // Closing the chat puts focus back on Wally.
+  const wasOpen = useRef(false)
+  useEffect(() => {
+    if (wasOpen.current && !state.chat) dock.current?.focus()
+    wasOpen.current = state.chat
+  }, [state.chat])
+
+  const live = state.mode === 'idle' ? '' : plain(state.aside ?? getBeat(state.beat).text)
 
   return (
-    <>
-      {barVisible ? (
-        <Toolbar
-          route={route}
-          go={go}
-          tune={tune}
-          setTune={setTune}
-          onReplay={replay}
-          onSkip={skip}
-          canSkip={!skipped && route.anim !== 'none' && !reduced}
-          reduced={reduced}
-        />
-      ) : (
-        <div className="tb-hidden-hint">H 顯示工具列</div>
-      )}
-
-      <main>
-        {def ? (
-          <HeroAnim
-            key={`${route.design}-${route.anim}-${run}`}
-            tokens={def.tokens}
-            anim={route.anim}
-            tune={tune}
-            skipped={skipped}
-            onInteract={skip}
-          >
-            <def.Component onAction={onAction} />
-          </HeroAnim>
-        ) : (
-          <p style={{ padding: 120, fontFamily: 'var(--font-ui)' }}>這個設計還沒實作。</p>
-        )}
-      </main>
-
-      {toast && (
-        <div className="toast" role="status">
-          {toast}
-        </div>
-      )}
-    </>
+    <div className="site" data-mode={state.mode}>
+      <Lead />
+      <Guide />
+      <Page dim={state.mode === 'lead'} />
+      <IdleDock ref={dock} thinking={thinking} />
+      <ChatPanel setThinking={setThinking} />
+      {/* Screen readers hear every line Wally says, once, politely. */}
+      <div className="sr-only" aria-live="polite">
+        {live}
+      </div>
+      <DevPanel open={dev} setOpen={setDev} />
+    </div>
   )
 }

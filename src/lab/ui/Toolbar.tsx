@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ANIM_IDS, DESIGN_IDS, FEATURED, featuredIndex, type Route } from '../route'
-import type { AnimId, Tuning } from '../engine/timing'
-import { DEFAULT_TUNING, TUNING_RANGES } from '../tuning'
+import type { AnimId, Tuning } from '../../engine/timing'
+import { DEFAULT_TUNING, TUNING_RANGES } from '../../tuning'
 import { DESIGNS } from '../designs'
 import './toolbar.css'
 

@@ -1,7 +1,7 @@
-import { Speech } from '../../engine/Speech'
-import { buildScript } from '../../engine/script'
+import { Speech } from '../../../engine/Speech'
+import { buildScript } from '../../../engine/script'
 import type { DesignDef, DesignProps } from '../../designs/types'
-import wally from '../../assets/wally-72.svg'
+import wally from '../../../assets/wally-72.svg'
 import './d1.css'
 
 const tokens = buildScript([

@@ -1,10 +1,10 @@
 import { useState, type CSSProperties } from 'react'
-import { Speech } from '../../engine/Speech'
-import { buildScript } from '../../engine/script'
+import { Speech } from '../../../engine/Speech'
+import { buildScript } from '../../../engine/script'
 import type { DesignDef, DesignProps } from '../types'
-import aura from '../../assets/aura.svg'
-import face from '../../assets/wally-face-line.svg'
-import whosHao from '../../assets/object-whos-hao.svg'
+import aura from '../../../assets/aura.svg'
+import face from '../../../assets/wally-face-line.svg'
+import whosHao from '../../../assets/object-whos-hao.svg'
 import './d5.css'
 
 const tokens = buildScript([

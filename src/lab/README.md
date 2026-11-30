@@ -1,4 +1,4 @@
-# wally-portfolio
+# Hero lab（封存）
 
 Hao's portfolio with Wally, an AI curator — **hero exploration**.
 目前留下 3 個組合比較：**D2 · B1**、**D5 · A3**、**D5 · B1**。其他設計和動畫都移到「封存」，仍然可以打開。
@@ -19,13 +19,13 @@ npm run dev
 
 ## 網址
 
-`#/<設計>/<動畫>`，例如 `#/d5/a3`。打開首頁會直接進到 `#/d2/b1`。
+`#/lab/<設計>/<動畫>`，例如 `#/lab/d5/a3`（舊的 `#/d5/a3` 連結也能開）。打開 `#/lab` 會進到 `#/lab/d2/b1`。
 
 | 精選（工具列第一排） | 網址 |
 |---|---|
-| D2 · Rich sentence × B1 逐詞淡入 | `#/d2/b1` |
-| D5 · Aura presence × A3 漸層掃過 | `#/d5/a3` |
-| D5 · Aura presence × B1 逐詞淡入 | `#/d5/b1` |
+| D2 · Rich sentence × B1 逐詞淡入 | `#/lab/d2/b1` |
+| D5 · Aura presence × A3 漸層掃過 | `#/lab/d5/a3` |
+| D5 · Aura presence × B1 逐詞淡入 | `#/lab/d5/b1` |
 
 **封存**：按工具列的「封存 ▾」會展開完整的「設計 × 動畫」切換（D1、D4，以及 A1／A2／B2／無動畫）。舊的分享連結都還能打開，打開封存的連結時會自動展開這一排。
 
@@ -105,10 +105,10 @@ src/
     HeroAnim.tsx   每跑一次動畫一個實例；處理跳過、reduced motion、A3 量排版、B2 計時
     Speech.tsx     把一段文案拆成詞／字的 span，放進設計的版面
     anim.css       所有動畫的 CSS（各設計共用）
-  designs/d2, d5   精選設計的文案、版面和 CSS（數值照 Figma，1440 × 900）
-  archive/d1, d4   封存的設計（程式不變，只是不再列入比較）
-  ui/Toolbar.tsx   切換、重播、跳過、調整面板
-  route.ts         hash 網址，以及精選組合清單 FEATURED
+  lab/designs/d2, d5   精選設計的文案、版面和 CSS（數值照 Figma，1440 × 900）
+  lab/archive/d1, d4   封存的設計（程式不變，只是不再列入比較）
+  lab/ui/Toolbar.tsx   切換、重播、跳過、調整面板
+  lab/route.ts         hash 網址，以及精選組合清單 FEATURED
   tuning.ts        調整面板的預設值和範圍
 ```
 
