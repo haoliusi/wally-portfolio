@@ -1,0 +1,145 @@
+.wally-frame {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.ph-wally {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  line-height: 0;
+}
+.ph-wally img {
+  /* exported from Figma at 1×; the white background was made transparent */
+  user-select: none;
+  max-width: none;
+}
+.ph-wally[data-size='lead'] img {
+  width: 118px;
+  height: 122px;
+}
+.ph-wally[data-size='inline'] img,
+.ph-wally[data-size='dock'] img {
+  width: 118px;
+  height: 88px;
+}
+@media (max-width: 767px) {
+  .ph-wally[data-size='lead'] img {
+    width: 88px;
+    height: 91px;
+  }
+  .ph-wally[data-size='inline'] img,
+  .ph-wally[data-size='dock'] img {
+    width: 80px;
+    height: 60px;
+  }
+}
+
+.ph-body {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  transition: transform 0.5s var(--ease), filter 0.6s, opacity 0.6s;
+}
+
+/* ---- states ---- */
+.ph-wally[data-state='idle'] .ph-body {
+  animation: ph-float 3.4s ease-in-out infinite;
+}
+.ph-wally[data-state='talking'] .ph-body {
+  animation: ph-talk 0.42s ease-in-out infinite alternate;
+}
+.ph-wally[data-state='thinking'] .ph-body {
+  transform: rotate(-7deg);
+}
+.ph-wally[data-state='pointing'][data-look='left'] .ph-body {
+  transform: translateX(-6px) rotate(-8deg);
+}
+.ph-wally[data-state='pointing'][data-look='right'] .ph-body {
+  transform: translateX(6px) rotate(8deg);
+}
+.ph-wally[data-state='pointing'][data-look='up'] .ph-body {
+  transform: translateY(-6px) scale(1.03);
+}
+.ph-wally[data-state='pointing'][data-look='down'] .ph-body {
+  transform: translateY(4px) rotate(3deg);
+}
+.ph-wally[data-state='sleeping'] .ph-body {
+  filter: saturate(0.4);
+  opacity: 0.75;
+  animation: ph-breathe 4.8s ease-in-out infinite;
+}
+
+@keyframes ph-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes ph-talk {
+  to {
+    transform: translateY(-2px) scale(1.035) rotate(-1.5deg);
+  }
+}
+@keyframes ph-breathe {
+  50% {
+    transform: scale(0.97) translateY(2px);
+  }
+}
+
+.ph-dots {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+}
+.ph-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wally, #b9a6ff);
+  animation: ph-dot 1s ease-in-out infinite;
+}
+.ph-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.ph-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes ph-dot {
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.4;
+  }
+}
+
+.ph-z {
+  position: absolute;
+  top: -6px;
+  right: 10px;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--grey, #999);
+  animation: ph-z 2.4s ease-in-out infinite;
+}
+@keyframes ph-z {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-body,
+  .ph-dots i,
+  .ph-z {
+    animation: none !important;
+    transition: none !important;
+  }
+}
