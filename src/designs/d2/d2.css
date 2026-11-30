@@ -1,0 +1,101 @@
+/* D2 · Rich sentence — Figma node 4:4 (1440 × 900). Chip metrics in em (base 44px) so they scale. */
+.d2 {
+  --c-connector: #999;
+  --c-key: #121212;
+  background: #f6f5f3;
+}
+
+.d2-frame {
+  /* 226px in Figma, minus where the chip row sits inside our line box */
+  padding: 221.6px 0 0 300px;
+}
+
+.d2-sentence {
+  width: 840px;
+  /* Figma: Allo SemiBold 44px. Allo Medium runs ~1.8% narrower, so +0.8px keeps the same line breaks */
+  font-size: 44.8px;
+  /* Figma: 56.28px rows + 7.04px row gap */
+  line-height: 63.32px;
+}
+.d2-sentence--invite {
+  margin-top: 37px;
+}
+
+.d2-wally {
+  display: inline-block;
+  width: 1.273em;
+  height: 1.273em;
+  vertical-align: middle;
+  margin: -0.2em 0.255em 0 0; /* the 11.44px gap before "Hi," */
+}
+
+.d2-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  padding: 0.04em 0.36em 0.08em 0.3em;
+  border: 0;
+  border-radius: 0.3em;
+  background: var(--tag-bg);
+  --ink: var(--tag-ink);
+  line-height: 1.15;
+  vertical-align: baseline;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 180ms ease;
+}
+.d2-tag .chip-icon {
+  align-self: center;
+  width: 0.7em;
+  height: 0.7em;
+}
+/* hover to peek */
+.d2-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.d2-tag--ai {
+  --tag-bg: #eee8ff;
+  --tag-ink: #5b3fd9;
+}
+.d2-tag--growth {
+  --tag-bg: #e2f5e6;
+  --tag-ink: #22863a;
+}
+.d2-tag--superhuman {
+  --tag-bg: #fff;
+  --tag-ink: #111;
+  border: 1px solid #d9d9d4;
+}
+.d2-tag--benq,
+.d2-tag--diaita {
+  --tag-bg: #fff;
+  --tag-ink: #111;
+}
+.d2-tag--work {
+  --tag-bg: #111;
+  --tag-ink: #fff;
+}
+.d2-tag--meet {
+  --tag-bg: #e3eeff;
+  --tag-ink: #2f5fd0;
+}
+.d2-tag--hi {
+  --tag-bg: #ffe9dc;
+  --tag-ink: #c2541a;
+}
+
+@media (max-width: 720px) {
+  .d2-frame {
+    padding: 120px 24px 56px;
+  }
+  .d2-sentence {
+    width: auto;
+    font-size: clamp(24px, 7.4vw, 32px);
+    line-height: 1.44;
+  }
+  .d2-sentence--invite {
+    margin-top: 0.9em;
+  }
+}
