@@ -1,6 +1,6 @@
 import { Speech } from '../../engine/Speech'
 import { buildScript } from '../../engine/script'
-import type { DesignDef, DesignProps } from '../types'
+import type { DesignDef, DesignProps } from '../../designs/types'
 import wally from '../../assets/wally-56.svg'
 import './d4.css'
 

@@ -10,7 +10,16 @@ export interface Route {
   anim: AnimId
 }
 
-const DEFAULT: Route = { design: 'd1', anim: 'a2' }
+/** The combinations still in the running. Everything else lives in the Archive panel. */
+export const FEATURED: Route[] = [
+  { design: 'd2', anim: 'b1' },
+  { design: 'd5', anim: 'a3' },
+  { design: 'd5', anim: 'b1' },
+]
+
+export const featuredIndex = (r: Route) => FEATURED.findIndex((f) => f.design === r.design && f.anim === r.anim)
+
+const DEFAULT: Route = FEATURED[0]
 
 /** "#/d2/a3" <-> { design: 'd2', anim: 'a3' } */
 export function parseHash(hash: string): Route | null {

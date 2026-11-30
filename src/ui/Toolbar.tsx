@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ANIM_IDS, DESIGN_IDS, type Route } from '../route'
+import { ANIM_IDS, DESIGN_IDS, FEATURED, featuredIndex, type Route } from '../route'
 import type { AnimId, Tuning } from '../engine/timing'
 import { DEFAULT_TUNING, TUNING_RANGES } from '../tuning'
 import { DESIGNS } from '../designs'
@@ -27,27 +27,22 @@ interface Props {
 
 export function Toolbar({ route, go, tune, setTune, onReplay, onSkip, canSkip, reduced }: Props) {
   const [open, setOpen] = useState(false)
+  const featured = featuredIndex(route)
+  // an archived link opens straight into the Archive panel
+  const [archiveOpen, setArchiveOpen] = useState(featured === -1)
 
   return (
     <div className="tb" role="toolbar" aria-label="Hero exploration controls">
       <div className="tb-row">
         <Segmented
-          label="設計"
-          value={route.design}
-          options={DESIGN_IDS.map((id) => ({
-            value: id,
-            label: DESIGNS[id]?.label ?? id.toUpperCase(),
-            title: DESIGNS[id]?.name ?? '尚未實作',
-            disabled: !DESIGNS[id],
+          label="精選"
+          value={String(featured)}
+          options={FEATURED.map((f, i) => ({
+            value: String(i),
+            label: `${DESIGNS[f.design]?.label} · ${ANIM_LABELS[f.anim].short}`,
+            title: `${DESIGNS[f.design]?.name} · ${ANIM_LABELS[f.anim].long} (${i + 1})`,
           }))}
-          onChange={(design) => go({ design })}
-        />
-        <span className="tb-sep" />
-        <Segmented
-          label="動畫"
-          value={route.anim}
-          options={ANIM_IDS.map((id) => ({ value: id, label: ANIM_LABELS[id].short, title: ANIM_LABELS[id].long }))}
-          onChange={(anim) => go({ anim })}
+          onChange={(i) => go(FEATURED[Number(i)])}
         />
         <span className="tb-sep" />
         <button className="tb-btn" onClick={onReplay} title="重播 (R)" disabled={route.anim === 'none'}>
@@ -65,8 +60,40 @@ export function Toolbar({ route, go, tune, setTune, onReplay, onSkip, canSkip, r
         >
           ⚙ 調整
         </button>
+        <button
+          className="tb-btn"
+          aria-expanded={archiveOpen}
+          aria-controls="tb-archive"
+          onClick={() => setArchiveOpen((o) => !o)}
+          title="不再列入比較的設計和動畫"
+        >
+          封存 {archiveOpen ? '▴' : '▾'}
+        </button>
       </div>
+      {archiveOpen && (
+        <div className="tb-row tb-archive" id="tb-archive" aria-label="封存">
+          <Segmented
+            label="設計"
+            value={route.design}
+            options={DESIGN_IDS.map((id) => ({
+              value: id,
+              label: DESIGNS[id]?.label ?? id.toUpperCase(),
+              title: DESIGNS[id]?.name ?? '尚未實作',
+              disabled: !DESIGNS[id],
+            }))}
+            onChange={(design) => go({ design })}
+          />
+          <span className="tb-sep" />
+          <Segmented
+            label="動畫"
+            value={route.anim}
+            options={ANIM_IDS.map((id) => ({ value: id, label: ANIM_LABELS[id].short, title: ANIM_LABELS[id].long }))}
+            onChange={(anim) => go({ anim })}
+          />
+        </div>
+      )}
       <div className="tb-caption" aria-live="polite">
+        {featured === -1 && '封存 · '}
         {DESIGNS[route.design]?.name ?? route.design} · {ANIM_LABELS[route.anim].long}
         {reduced && ' · 已開啟減少動態效果，直接顯示最終狀態'}
       </div>

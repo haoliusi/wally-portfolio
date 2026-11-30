@@ -1,7 +1,7 @@
 # wally-portfolio
 
 Hao's portfolio with Wally, an AI curator — **hero exploration**.
-4 hero designs × 6 animation modes, each combination on its own URL so they can be compared side by side.
+目前留下 3 個組合比較：**D2 · B1**、**D5 · A3**、**D5 · B1**。其他設計和動畫都移到「封存」，仍然可以打開。
 
 ## 在本機跑
 
@@ -19,7 +19,15 @@ npm run dev
 
 ## 網址
 
-`#/<設計>/<動畫>`，例如 `#/d2/a3`
+`#/<設計>/<動畫>`，例如 `#/d5/a3`。打開首頁會直接進到 `#/d2/b1`。
+
+| 精選（工具列第一排） | 網址 |
+|---|---|
+| D2 · Rich sentence × B1 逐詞淡入 | `#/d2/b1` |
+| D5 · Aura presence × A3 漸層掃過 | `#/d5/a3` |
+| D5 · Aura presence × B1 逐詞淡入 | `#/d5/b1` |
+
+**封存**：按工具列的「封存 ▾」會展開完整的「設計 × 動畫」切換（D1、D4，以及 A1／A2／B2／無動畫）。舊的分享連結都還能打開，打開封存的連結時會自動展開這一排。
 
 | 設計 | Figma |
 |---|---|
@@ -41,8 +49,8 @@ npm run dev
 
 | 鍵 | 作用 |
 |---|---|
-| `1`–`4` | 切換設計 |
-| `←` `→` | 切換動畫 |
+| `1`–`3` | 切換 3 個精選組合 |
+| `←` `→` | 在精選組合之間切換 |
 | `R` | 重播 |
 | `Esc` | 跳過（直接到最終狀態） |
 | `H` | 隱藏／顯示工具列（看乾淨畫面或截圖用） |
@@ -97,13 +105,17 @@ src/
     HeroAnim.tsx   每跑一次動畫一個實例；處理跳過、reduced motion、A3 量排版、B2 計時
     Speech.tsx     把一段文案拆成詞／字的 span，放進設計的版面
     anim.css       所有動畫的 CSS（各設計共用）
-  designs/d1 … d5  各設計的文案、版面和 CSS（數值照 Figma，1440 × 900）
+  designs/d2, d5   精選設計的文案、版面和 CSS（數值照 Figma，1440 × 900）
+  archive/d1, d4   封存的設計（程式不變，只是不再列入比較）
   ui/Toolbar.tsx   切換、重播、跳過、調整面板
-  route.ts         hash 網址
+  route.ts         hash 網址，以及精選組合清單 FEATURED
   tuning.ts        調整面板的預設值和範圍
 ```
 
 要換文案或方向時，通常只需要改 `designs/<id>/` 裡的 `buildScript([...])` 和 CSS，動畫會自動套用。
+要改哪些組合列為精選，改 `src/route.ts` 的 `FEATURED`。
+
+A1、A2、B2 的動畫程式仍留在 `src/engine/`，因為封存的組合還會用到。
 
 ## 字級備註（Figma 字體 → Allo Medium）
 

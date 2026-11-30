@@ -25,6 +25,16 @@
   scrollbar-width: none;
 }
 
+.tb-archive {
+  width: max-content;
+  max-width: 100%;
+  margin: 6px auto 0;
+  background: rgba(255, 255, 255, 0.7);
+}
+.tb-archive .tb-seg-btn[aria-pressed='true'] {
+  background: #6b6b6b;
+}
+
 .tb-caption {
   margin-top: 6px;
   text-align: center;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { HeroAnim } from './engine/HeroAnim'
 import { useReducedMotion } from './engine/useReducedMotion'
-import { ANIM_IDS, DESIGN_IDS, useRoute } from './route'
+import { FEATURED, featuredIndex, useRoute } from './route'
 import { useTuning } from './tuning'
 import { DESIGNS } from './designs'
 import { Toolbar } from './ui/Toolbar'
@@ -31,7 +31,7 @@ export default function App() {
     toastTimer.current = window.setTimeout(() => setToast(null), 1800)
   }, [])
 
-  // keyboard: 1–4 design · ←/→ animation · R replay · Esc skip · H hide toolbar
+  // keyboard: 1–3 featured combo · ←/→ cycle featured · R replay · Esc skip · H hide toolbar
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -39,13 +39,13 @@ export default function App() {
       if (el?.closest('input, textarea, select, [contenteditable]')) return
       const k = e.key.toLowerCase()
       const n = Number(e.key)
-      if (n >= 1 && n <= DESIGN_IDS.length) {
-        const id = DESIGN_IDS[n - 1]
-        if (DESIGNS[id]) go({ design: id })
+      if (n >= 1 && n <= FEATURED.length) {
+        go(FEATURED[n - 1])
       } else if (k === 'arrowright' || k === 'arrowleft') {
-        const i = ANIM_IDS.indexOf(route.anim)
-        const next = ANIM_IDS[(i + (k === 'arrowright' ? 1 : -1) + ANIM_IDS.length) % ANIM_IDS.length]
-        go({ anim: next })
+        const i = featuredIndex(route)
+        const step = k === 'arrowright' ? 1 : -1
+        const next = i === -1 ? 0 : (i + step + FEATURED.length) % FEATURED.length
+        go(FEATURED[next])
       } else if (k === 'r') replay()
       else if (k === 'escape') skip()
       else if (k === 'h') setBarVisible((v) => !v)
@@ -54,7 +54,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [go, route.anim, replay, skip])
+  }, [go, route, replay, skip])
 
   const def = DESIGNS[route.design]
 
