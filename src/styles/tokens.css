@@ -14,7 +14,6 @@
   --chip-hover: rgba(0, 0, 0, 0.09);
   --accent: #6e4fe0; /* emphasis colour: a deeper Wally purple */
   --wally: #b9a6ff; /* Wally purple */
-  --lead-tint: rgba(185, 166, 255, 0.12);
   --light: #c9c5be; /* un-inked word colour for the fill animation */
 
   --font: 'Allo', 'Inter', system-ui, sans-serif;

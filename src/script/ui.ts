@@ -8,8 +8,6 @@ export const ui = {
   askWallyMobile: 'Ask Wally',
   wallyName: 'Wally',
 
-  /** Tour outline under the opening line. */
-  outline: 'Tour · {stops} stops · ~{min} min',
 
   status: {
     paused: 'Tour paused · Stop {n} of {total} · {name}',

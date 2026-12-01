@@ -77,26 +77,20 @@ export function Tour({ children }: { children: ReactNode }) {
         if (s.mode === 'lead') return dispatch({ type: 'demote' })
         const b = getBeat(s.beat)
         const vh = window.innerHeight
-        if (s.mode === 'guide') {
-          const r = sectionEl(sectionOf(b))?.getBoundingClientRect()
-          if (r && (r.bottom < vh * 0.15 || r.top > vh * 0.85)) dispatch({ type: 'demote' })
-          return
-        }
+        if (s.mode === 'guide') return
         // Co-Lead: scrolling is how the visitor moves on
         const gap = gapOf(b, GAPS)
         const sec = gap === 'end' ? null : sectionEl(gap)?.getBoundingClientRect()
-        if (sec && sec.top < vh * 0.5 && sec.bottom > vh * 0.3) return dispatch({ type: 'next' })
-        const g = gapEl(gap)?.getBoundingClientRect()
-        if (g && (g.bottom < 0 || g.top > vh)) dispatch({ type: 'demote' })
+        if (sec && sec.top < vh * 0.5 && sec.bottom > vh * 0.3) dispatch({ type: 'next' })
       }),
     [],
   )
 
-  // ── The visitor clicks the page (not Wally): step back one level ──
+  // ── The visitor clicks the page (not Wally): Lead steps back to Guide ──
   useEffect(() => {
     const on = (e: PointerEvent) => {
       const s = ref.current
-      if (s.mode === 'idle' || s.chat) return
+      if (s.mode !== 'lead') return
       if ((e.target as Element | null)?.closest(`[${WALLY_UI}]`)) return
       dispatch({ type: 'demote' })
     }

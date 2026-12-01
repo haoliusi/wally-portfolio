@@ -7,7 +7,7 @@ import { beatById, firstBeat, getBeat, modeOf, nextInStop, tourStops } from './m
  *   status  where the visitor is in the tour (not started / on tour / paused / finished)
  *   mode    how Wally presents right now: lead > guide > idle (co-lead sits beside guide)
  *
- * Demotion ladder (scroll, click, Esc): lead → guide → idle. Skip: straight to idle.
+ * Scroll, click, Esc: lead → guide. Idle (and the chat) only after Skip tour, or when the tour ends.
  */
 export type Status = 'intro' | 'touring' | 'paused' | 'browsing' | 'done'
 
@@ -55,7 +55,7 @@ const first = tourStops[0]
 const firstId = firstBeat(first)!.id
 
 export const initial: State = {
-  status: 'intro',
+  status: 'touring',
   mode: modeOf(getBeat(firstId)),
   route: tourStops,
   stop: first,
@@ -133,7 +133,6 @@ export function reducer(s: State, e: Event): State {
       return next(s)
     case 'demote':
       if (s.mode === 'lead') return { ...s, mode: 'guide' }
-      if (s.mode === 'guide' || s.mode === 'colead') return toIdle(s)
       return s
     case 'skip':
       return toIdle(s)
@@ -165,8 +164,9 @@ export function reducer(s: State, e: Event): State {
     case 'clearAside':
       return s.aside ? { ...s, aside: null, lineDone: false, rush: false, take: s.take + 1 } : s
     case 'chat':
-      // Opening the chat is the visitor taking the wheel: Wally steps back to Idle.
-      return e.open ? { ...toIdle(s), chat: true } : { ...s, chat: false }
+      // The chat lives in Idle, which only exists once the tour is skipped or over.
+      if (e.open && s.mode !== 'idle') return s
+      return { ...s, chat: e.open }
     case 'offered':
       return { ...s, offered: true }
     case 'forceMode':

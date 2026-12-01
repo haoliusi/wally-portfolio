@@ -41,6 +41,8 @@ function GuideRail() {
   const vh = typeof window === 'undefined' ? 900 : window.innerHeight
   let top = vh / 2 - h / 2
   if (rect) top = Math.min(Math.max(top, rect.top + 24), rect.bottom - h - 24)
+  // the visitor scrolled away: Wally stays on screen instead of leaving with the block
+  top = Math.min(Math.max(top, 16), vh - h - 16)
   const style = { '--top': `${Math.round(top)}px` } as CSSProperties
 
   return (

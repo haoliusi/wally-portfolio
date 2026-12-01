@@ -16,12 +16,7 @@ export const beats: Beat[] = [
     stop: 'intro',
     mode: 'lead',
     text: 'Hey there! I’m *Wally*.',
-    outline: true,
-    wait: true,
-    options: [
-      { label: 'Start tour', do: 'startTour', primary: true },
-      { label: 'Just browse', do: 'browse' },
-    ],
+    options: [SKIP],
   },
   {
     id: 'intro-2',

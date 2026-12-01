@@ -24,16 +24,15 @@ npm run dev
 | **Lead** 主導 | 進站、進入新區塊的門檻時刻 | Wally 和台詞在畫面中央，頁面蓋一層很淡的紫色。一句說完才出現「下一步」。Skip 從第一秒就在。說完後約 6 秒沒有互動，就把主導權交給 Guide（開場那句例外，會一直等訪客選擇）。 |
 | **Co-Lead** 共同主導 | 區塊之間的轉場、頁面結尾 | 台詞放在兩個區塊之間，捲到才開始說，像字幕一樣；上下的卡片會露出邊緣。訪客捲進下一個區塊，導覽就跟著往下走。 |
 | **Guide** 帶路 | 首頁的主要區塊 | Wally 站在他正在講的區塊旁邊，不是固定在畫面角落。台詞像提詞機：上一句灰、這一句黑、下一句灰。被講的區塊有 spotlight。手機上改成底部抽屜。 |
-| **Idle** 待機 | 按 Skip 之後、Just browse、導覽結束 | Wally 縮到右下角，旁邊是「⌘K Ask Wally」。閒置 45 秒會睡著。 |
+| **Idle** 待機 | 只有按 Skip tour 之後、或導覽結束 | Wally 縮到右下角，滑鼠移到他身上才會出現「⌘K Ask Wally」。閒置 45 秒會睡著。 |
 
 ### 切換規則
 
-- 訪客**捲動、點頁面、按 Esc**：退一級，Lead → Guide → Idle（Co-Lead 退到 Idle）。
+- 訪客**捲動、點頁面、按 Esc**：Lead 退到 Guide。導覽中不會進 Idle，Idle 和 chat 要按 Skip tour 才會出現。
   Guide 在區塊裡小幅捲動不會退，把那個區塊捲出畫面才會退。
 - **Skip** 在任何時候都直接進 Idle，導覽變成「暫停」。
 - Wally 自己捲頁面（按 Next 換到下一站）不算訪客捲動。
 - 訪客停止捲動 1.2 秒後，Wally 才開始說新的一句（訪客在讀的時候他不插話）。
-- **Just browse**：進入 Idle，但區塊之間的 Co-Lead 字幕仍然會出現。按 Skip 之後字幕就不出現了。
 
 ### Ask Wally（chat 面板）
 
@@ -48,8 +47,8 @@ npm run dev
 | 鍵 | 作用 |
 |---|---|
 | `Enter` | 台詞還在跑：直接顯示完整。已經說完：下一步（主要選項） |
-| `Esc` | 關閉 chat；或讓 Wally 退一級 |
-| `⌘K` / `Ctrl+K` | 打開或關閉 Ask Wally |
+| `Esc` | 關閉 chat；或讓 Lead 退到 Guide |
+| `⌘K` / `Ctrl+K` | 打開或關閉 Ask Wally（只在 Skip tour 之後） |
 | `Tab` | 走到所有選項。按了選項之後，焦點會跟著移到 Wally 的新選項 |
 | `` ` `` | 打開或收起 dev 面板 |
 
@@ -136,7 +135,6 @@ src/script/
 | `branch` | `true` = 分支句，只能從 `deeper` 選項進來。分支句按 Next 會接著播檔案裡它後面的那句 |
 | `wait` | 只用在 Lead：一直等訪客選，不會自動交給 Guide（開場那句用的） |
 | `holdMs` | 只用在 Lead：說完後停留幾毫秒才交給 Guide（預設是 `ui.timing.leadHoldMs`，6000） |
-| `outline` | 只用在 Lead：在台詞下方顯示「Tour · 4 stops · ~4 min」 |
 | `focus` | 只用在 Guide：spotlight 指向另一個區塊（例如 `'work-1'`），不用整站的區塊 |
 | `place` | 只用在 Co-Lead：`'end'` = 放在頁面最後，不放在這一站的區塊前面 |
 | `pose` / `look` | Wally 說完後的姿勢（`idle` `talking` `thinking` `pointing` `sleeping`）和方向（`left` `right` `up` `down`） |

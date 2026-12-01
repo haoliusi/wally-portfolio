@@ -17,18 +17,6 @@
 }
 
 /* ───────── Lead ───────── */
-.lead-tint {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  background: var(--lead-tint);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.7s var(--ease);
-}
-.lead-tint[data-on] {
-  opacity: 1;
-}
 /* Figma: centred column, Wally 118×122, 20px gaps, line 28px, Skip below */
 .lead {
   position: fixed;
@@ -51,16 +39,6 @@
   max-width: 640px;
   font-size: 28px;
   line-height: normal;
-}
-.lead-outline {
-  margin-top: -8px;
-  font-size: 16px;
-  color: var(--grey);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-.lead-outline[data-shown] {
-  opacity: 1;
 }
 .lead-options {
   justify-content: center;
@@ -162,6 +140,20 @@
   display: flex;
   align-items: center;
   animation: fade-in 0.5s var(--ease) both;
+}
+/* ⌘K Ask Wally only shows while hovering Wally (or tabbing to it, or with the chat open) */
+.dock-ask {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(6px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), background-color 0.15s, color 0.15s;
+}
+.dock:hover .dock-ask,
+.dock:focus-within .dock-ask,
+.dock-ask[aria-expanded='true'] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
 }
 .dock-wally {
   padding: 0;
@@ -350,12 +342,11 @@
   .spotlight {
     animation: none !important;
   }
-  .lead-tint,
   .page,
+  .dock-ask,
   .opt,
   .guide,
-  .spotlight,
-  .lead-outline {
+  .spotlight {
     transition: none !important;
   }
 }
