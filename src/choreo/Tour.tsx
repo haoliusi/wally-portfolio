@@ -74,8 +74,10 @@ export function Tour({ children }: { children: ReactNode }) {
           busy.current = true
           send(e)
         }
-        if (s.mode === 'lead') return dispatch({ type: 'demote' })
         const b = getBeat(s.beat)
+        // a beat that moves on by itself: scrolling just moves it on sooner
+        if (b.advance !== undefined && s.mode !== 'colead') return dispatch({ type: 'next' })
+        if (s.mode === 'lead') return dispatch({ type: 'demote' })
         const vh = window.innerHeight
         if (s.mode === 'guide') return
         // Co-Lead: scrolling is how the visitor moves on
@@ -90,13 +92,22 @@ export function Tour({ children }: { children: ReactNode }) {
   useEffect(() => {
     const on = (e: PointerEvent) => {
       const s = ref.current
-      if (s.mode !== 'lead') return
+      if (s.mode !== 'lead' || getBeat(s.beat).advance !== undefined) return
       if ((e.target as Element | null)?.closest(`[${WALLY_UI}]`)) return
       dispatch({ type: 'demote' })
     }
     window.addEventListener('pointerdown', on)
     return () => window.removeEventListener('pointerdown', on)
   }, [])
+
+  // ── Beats with a numeric `advance` move on by themselves once the line is said ──
+  useEffect(() => {
+    if (state.status !== 'touring' || state.mode === 'idle' || state.aside || !state.lineDone) return
+    const ms = getBeat(state.beat).advance
+    if (typeof ms !== 'number') return
+    const id = window.setTimeout(() => dispatch({ type: 'next' }), ms)
+    return () => window.clearTimeout(id)
+  }, [state.beat, state.mode, state.status, state.aside, state.lineDone])
 
   // ── A Resume aside stays briefly, then the stop's line plays ──
   useEffect(() => {

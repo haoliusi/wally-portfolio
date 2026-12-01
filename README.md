@@ -21,7 +21,7 @@ npm run dev
 
 | 模式 | 什麼時候 | 長什麼樣子 |
 |---|---|---|
-| **Lead** 主導 | 進站、進入新區塊的門檻時刻 | Wally 和台詞在畫面中央，頁面蓋一層很淡的紫色。一句說完才出現「下一步」。Skip 從第一秒就在。說完後約 6 秒沒有互動，就把主導權交給 Guide（開場那句例外，會一直等訪客選擇）。 |
+| **Lead** 主導 | 進站、進入新區塊的門檻時刻 | Wally 和台詞放大出現。每句可以指定站的位置（`at`），Wally 會滑過去。開場：中間打招呼 → 滑到左邊說「This is Hao!」→ 跳到中間偏左。可以設定說完後自己往下（`advance`，延遲或捲動）；沒設定的話約 6 秒後交給 Guide。 |
 | **Co-Lead** 共同主導 | 區塊之間的轉場、頁面結尾 | 台詞放在兩個區塊之間，捲到才開始說，像字幕一樣；上下的卡片會露出邊緣。訪客捲進下一個區塊，導覽就跟著往下走。 |
 | **Guide** 帶路 | 首頁的主要區塊 | Wally 站在他正在講的區塊旁邊，不是固定在畫面角落。台詞像提詞機：上一句灰、這一句黑、下一句灰。被講的區塊有 spotlight。手機上改成底部抽屜。 |
 | **Idle** 待機 | 只有按 Skip tour 之後、或導覽結束 | Wally 縮到右下角，滑鼠移到他身上才會出現「⌘K Ask Wally」。閒置 45 秒會睡著。 |
@@ -30,7 +30,8 @@ npm run dev
 
 - 訪客**捲動、點頁面、按 Esc**：Lead 退到 Guide。導覽中不會進 Idle，Idle 和 chat 要按 Skip tour 才會出現。
   Guide 在區塊裡小幅捲動不會退，把那個區塊捲出畫面才會退。
-- **Skip** 在任何時候都直接進 Idle，導覽變成「暫停」。
+- **Skip tour** 固定在畫面中間下方，整個導覽只有這一個。按了直接進 Idle，導覽變成「暫停」。
+- **右上角圓形按鈕**（重新整理圖示）：從頭重新開始導覽。
 - Wally 自己捲頁面（按 Next 換到下一站）不算訪客捲動。
 - 訪客停止捲動 1.2 秒後，Wally 才開始說新的一句（訪客在讀的時候他不插話）。
 
@@ -120,7 +121,6 @@ src/script/
   options: [
     { label: 'Why this path?', do: 'deeper', to: 'about-2a' },
     { label: 'Next', do: 'next', primary: true },
-    { label: 'Skip tour', do: 'skip' },
   ],
 }
 ```
@@ -131,10 +131,12 @@ src/script/
 | `stop` | 屬於哪一站 |
 | `mode` | `'lead'` / `'colead'` / `'guide'`，沒寫就用站的 `mode` |
 | `text` | 台詞，`*重點詞*`，`\n` 換行 |
-| `options` | 2–3 個選項，見下表。選項會等這句說完才出現；Skip / Just browse 這類「退出」的選項從一開始就在。沒有寫退出選項時，會自動補一個 Skip |
+| `options` | 選項，見下表。選項會等這句說完才出現。不用寫 Skip tour，它是固定在下方的按鈕 |
 | `branch` | `true` = 分支句，只能從 `deeper` 選項進來。分支句按 Next 會接著播檔案裡它後面的那句 |
 | `wait` | 只用在 Lead：一直等訪客選，不會自動交給 Guide（開場那句用的） |
 | `holdMs` | 只用在 Lead：說完後停留幾毫秒才交給 Guide（預設是 `ui.timing.leadHoldMs`，6000） |
+| `at` | 只用在 Lead：Wally 站的位置，`'center'`（預設）、`'left'`、`'center-left'`。換位置時會滑過去，到中間偏左時會小跳一下 |
+| `advance` | 這句說完後自己往下：數字 = 等幾毫秒；`'scroll'` = 等訪客捲動。點頁面不會打斷這種句子 |
 | `focus` | 只用在 Guide：spotlight 指向另一個區塊（例如 `'work-1'`），不用整站的區塊 |
 | `place` | 只用在 Co-Lead：`'end'` = 放在頁面最後，不放在這一站的區塊前面 |
 | `pose` / `look` | Wally 說完後的姿勢（`idle` `talking` `thinking` `pointing` `sleeping`）和方向（`left` `right` `up` `down`） |
@@ -152,7 +154,7 @@ src/script/
 
 `primary: true` 的選項是黑字，也是按 Enter 會觸發的那一個；其他選項是灰字。
 
-常用的選項可以在檔案最上面定義一次再重複使用（範例裡的 `NEXT`、`SKIP`、`more()`）。
+常用的選項可以在檔案最上面定義一次再重複使用（範例裡的 `NEXT`、`more()`）。
 
 ### chat.ts — Ask Wally
 

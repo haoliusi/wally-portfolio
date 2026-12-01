@@ -1,8 +1,8 @@
 import type { Beat, Option } from './types'
 
 // Reusable options. Every label is still script, so change them here.
+// "Skip tour" is not here: it is one fixed button (bottom centre) for the whole tour, label in ui.ts.
 const NEXT: Option = { label: 'Next', do: 'next', primary: true }
-const SKIP: Option = { label: 'Skip tour', do: 'skip' }
 const more = (to: string, label = 'Tell me more'): Option => ({ label, do: 'deeper', to })
 
 /**
@@ -11,34 +11,30 @@ const more = (to: string, label = 'Tell me more'): Option => ({ label, do: 'deep
  */
 export const beats: Beat[] = [
   // ── 1 · Hello (hero) ─────────────────────────────────────────
+  // Wally greets in the middle, glides left for the second line, then hops to centre-left.
   {
     id: 'intro-1',
     stop: 'intro',
     mode: 'lead',
+    at: 'center',
+    advance: 1200,
     text: 'Hey there! I’m *Wally*.',
-    options: [SKIP],
   },
   {
     id: 'intro-2',
     stop: 'intro',
-    mode: 'guide',
+    mode: 'lead',
+    at: 'left',
+    advance: 1500,
     text: 'This is *Hao*! He made me.',
-    options: [more('intro-2a'), NEXT, SKIP],
-  },
-  {
-    id: 'intro-2a',
-    stop: 'intro',
-    branch: true,
-    mode: 'guide',
-    text: 'He made me with *full of love*. And a worrying amount of Figma.',
-    options: [NEXT, SKIP],
   },
   {
     id: 'intro-3',
     stop: 'intro',
-    mode: 'guide',
+    mode: 'lead',
+    at: 'center-left',
+    advance: 'scroll',
     text: 'He designs for *growth* and *AI*. Right now at *Superhuman*.',
-    options: [NEXT, SKIP],
   },
 
   // ── 2 · About ────────────────────────────────────────────────
@@ -47,27 +43,27 @@ export const beats: Beat[] = [
     stop: 'about',
     mode: 'colead',
     text: 'Back in *2020*,\nhe co-founded a *health tech startup*.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
   {
     id: 'about-1',
     stop: 'about',
     mode: 'lead',
     text: 'Here’s the short version of *Hao*.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
   {
     id: 'about-2',
     stop: 'about',
     text: 'Startup first, then *BenQ*, now *Superhuman*.',
-    options: [more('about-2a', 'Why this path?'), NEXT, SKIP],
+    options: [more('about-2a', 'Why this path?'), NEXT],
   },
   {
     id: 'about-2a',
     stop: 'about',
     branch: true,
     text: 'Startups teach you to *ship*. Big teams teach you to *scale* it.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
 
   // ── 3 · Work ─────────────────────────────────────────────────
@@ -76,27 +72,27 @@ export const beats: Beat[] = [
     stop: 'work',
     mode: 'colead',
     text: 'Enough about him. Let’s look at the *work*.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
   {
     id: 'work-1',
     stop: 'work',
     text: 'Three projects. I point, *you* judge.',
-    options: [more('work-1a'), NEXT, SKIP],
+    options: [more('work-1a'), NEXT],
   },
   {
     id: 'work-1a',
     stop: 'work',
     branch: true,
     text: 'Each one moved a *growth* number. The case studies show which.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
   {
     id: 'work-2',
     stop: 'work',
     focus: 'work-1',
     text: 'Start here: an *AI* feature people actually kept using.',
-    options: [more('work-2a', 'Why this decision?'), NEXT, SKIP],
+    options: [more('work-2a', 'Why this decision?'), NEXT],
   },
   {
     id: 'work-2a',
@@ -104,7 +100,7 @@ export const beats: Beat[] = [
     branch: true,
     focus: 'work-1',
     text: 'Because a demo is easy. *Retention* is the hard part.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
 
   // ── 4 · Say hi ───────────────────────────────────────────────
@@ -113,13 +109,13 @@ export const beats: Beat[] = [
     stop: 'contact',
     mode: 'colead',
     text: 'That’s the tour. *Almost*.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
   {
     id: 'contact-1',
     stop: 'contact',
     text: 'If anything here clicked, *Hao* would love to hear from you.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
   {
     id: 'contact-2',
@@ -135,12 +131,12 @@ export const beats: Beat[] = [
     id: 'ai-1-1',
     stop: 'ai-1',
     text: 'First AI stop: a feature that turned a *model* into a *habit*.',
-    options: [NEXT, SKIP],
+    options: [NEXT],
   },
   {
     id: 'ai-2-1',
     stop: 'ai-2',
     text: 'Second: making an *agent* feel trustworthy, not magical.',
-    options: [{ label: 'Done', do: 'next', primary: true }, SKIP],
+    options: [{ label: 'Done', do: 'next', primary: true }],
   },
 ]

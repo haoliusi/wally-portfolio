@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ui, type Option } from '../script'
+import type { Option } from '../script'
 import { useTour } from '../choreo/Tour'
 
 /** Picking an option swaps Wally's UI; keyboard focus follows to the new options instead of falling to <body>. */
@@ -12,12 +12,12 @@ export const handFocus = () => {
 const isExit = (o: Option) => o.do === 'skip' || o.do === 'browse'
 
 /**
- * A beat's options. Ways out (Skip / Just browse) are there from the first
- * frame; the ways forward appear once Wally has finished the line.
- * With no way out in the script, a plain "Skip" is added.
+ * A beat's options. Ways out are there from the first frame; the ways forward
+ * appear once Wally has finished the line. "Skip tour" is not here: it is one
+ * fixed button for the whole tour (SkipTour).
  */
 export function Options({ options = [], ready, className }: { options?: Option[]; ready: boolean; className?: string }) {
-  const { act, dispatch } = useTour()
+  const { act } = useTour()
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!handoff) return
@@ -49,17 +49,11 @@ export function Options({ options = [], ready, className }: { options?: Option[]
           {o.label}
         </button>
       ))}
-      {exits.length
-        ? exits.map((o) => (
-            <button key={o.label} type="button" className="chip" onClick={pick(() => act(o))}>
-              {o.label}
-            </button>
-          ))
-        : (
-            <button type="button" className="chip" onClick={pick(() => dispatch({ type: 'skip' }))}>
-              {ui.skip}
-            </button>
-          )}
+      {exits.map((o) => (
+        <button key={o.label} type="button" className="chip" onClick={pick(() => act(o))}>
+          {o.label}
+        </button>
+      ))}
     </div>
   )
 }

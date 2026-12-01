@@ -3,7 +3,9 @@
  * `{x}` placeholders are filled in by the code.
  */
 export const ui = {
-  skip: 'Skip',
+  skip: 'Skip tour',
+  /** Round button, top right: start the tour again from the top. */
+  restart: 'Restart tour',
   askWally: '⌘K Ask Wally',
   askWallyMobile: 'Ask Wally',
   wallyName: 'Wally',

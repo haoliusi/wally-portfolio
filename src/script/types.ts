@@ -52,8 +52,17 @@ export interface Beat {
   wait?: boolean
   /** Lead only: override how long Wally keeps the stage (ms) before stepping back to Guide. */
   holdMs?: number
-  /** Lead only: show the tour outline ("Tour · 4 stops · ~4 min") under the line. */
+  /** Lead only: show the tour outline under the line. (Not used right now.) */
   outline?: boolean
+  /** Lead only: where Wally stands. He glides there from wherever he was. Default 'center'. */
+  at?: 'center' | 'left' | 'center-left'
+  /**
+   * Lead only: how this beat moves on by itself.
+   *   a number   go to the next line this many ms after the line finishes
+   *   'scroll'   go to the next line when the visitor scrolls
+   * Without it, Lead hands over to Guide after `ui.timing.leadHoldMs`.
+   */
+  advance?: number | 'scroll'
   /** Guide: spotlight a different block than the stop's section (a `data-section`). */
   focus?: string
   /** Co-Lead: show this caption after the last section instead of before the stop's section. */

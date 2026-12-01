@@ -17,23 +17,56 @@
 }
 
 /* ───────── Lead ───────── */
-/* Figma: centred column, Wally 118×122, 20px gaps, line 28px, Skip below */
+/* Figma: centred column, Wally 118×122, 20px gaps, line 28px.
+   The column (.lead-unit) glides between spots set by the beat's `at`. */
 .lead {
   position: fixed;
   inset: 0;
   z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 24px;
-  text-align: center;
   pointer-events: none;
   animation: fade-in 0.5s var(--ease) both;
 }
-.lead > * {
+.lead-unit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  transition: left 0.9s var(--ease), transform 0.9s var(--ease);
   pointer-events: auto;
+}
+.lead[data-at='left'] .lead-unit {
+  left: calc(max(0px, (100vw - 1440px) / 2) + var(--gutter));
+  transform: translate(0, -50%);
+}
+.lead[data-at='center-left'] .lead-unit {
+  left: 24%;
+  transform: translate(0, -50%);
+}
+.lead[data-at='left'] .lead-unit,
+.lead[data-at='center-left'] .lead-unit {
+  align-items: flex-start;
+  text-align: left;
+}
+/* gliding left is smooth; moving to centre-left is a small hop */
+.lead-wally {
+  animation: hop 0.9s var(--ease) both;
+}
+.lead[data-at='center'] .lead-wally,
+.lead[data-at='left'] .lead-wally {
+  animation: none;
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-18px);
+  }
+  70% {
+    transform: translateY(2px);
+  }
 }
 .lead-line {
   max-width: 640px;
@@ -48,6 +81,37 @@
   from {
     opacity: 0;
   }
+}
+
+/* ───────── Tour controls ───────── */
+.skip-tour {
+  position: fixed;
+  z-index: 55;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  animation: fade-in 0.5s var(--ease) both;
+}
+/* same colours as the Skip chip, round */
+.restart {
+  position: fixed;
+  z-index: 55;
+  top: 24px;
+  right: calc(max(0px, (100vw - 1440px) / 2) + var(--gutter));
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--grey);
+  transition: background-color 0.15s, color 0.15s;
+}
+.restart:hover {
+  background: var(--chip-hover);
+  color: var(--text);
 }
 
 /* ───────── Guide ───────── */
@@ -269,8 +333,21 @@
 @media (max-width: 767px) {
   .lead-line {
     font-size: 22px;
+    max-width: calc(100vw - 32px);
   }
-  /* Guide becomes a bottom drawer */
+  .lead[data-at='left'] .lead-unit,
+  .lead[data-at='center-left'] .lead-unit {
+    left: 16px;
+    transform: translate(0, -50%);
+  }
+  .skip-tour {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .restart {
+    top: 12px;
+    right: 12px;
+  }
+  /* Guide becomes a bottom drawer (with room under it for Skip tour) */
   .guide {
     top: auto;
     left: 0;
@@ -280,7 +357,7 @@
     justify-content: flex-end;
     align-items: flex-start;
     gap: 12px;
-    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    padding: 16px 16px calc(68px + env(safe-area-inset-bottom));
     border-radius: 20px 20px 0 0;
     background: var(--bg);
     box-shadow: 0 -8px 32px rgba(48, 36, 20, 0.1);
@@ -339,10 +416,12 @@
   .colead,
   .dock,
   .chat,
+  .lead-wally,
   .spotlight {
     animation: none !important;
   }
   .dock-ask,
+  .lead-unit,
   .opt,
   .guide,
   .spotlight {

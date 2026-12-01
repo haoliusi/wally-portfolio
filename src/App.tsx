@@ -6,6 +6,7 @@ import { ChatPanel } from './modes/ChatPanel'
 import { Guide } from './modes/Guide'
 import { IdleDock } from './modes/Idle'
 import { Lead } from './modes/Lead'
+import { RestartButton, SkipTour } from './modes/TourControls'
 import { handFocus, primaryOf } from './modes/Options'
 import { Page } from './page/Page'
 import { Settings } from './settings'
@@ -85,6 +86,8 @@ function Site() {
       <Guide />
       <Page />
       <IdleDock ref={dock} thinking={thinking} />
+      <SkipTour />
+      <RestartButton />
       <ChatPanel setThinking={setThinking} />
       {/* Screen readers hear every line Wally says, once, politely. */}
       <div className="sr-only" aria-live="polite">
