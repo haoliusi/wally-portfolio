@@ -6,7 +6,7 @@ import { Wally } from '../wally/Wally'
 import { Options } from './Options'
 import { useActiveLine } from './useActiveLine'
 
-/** Lead: Wally takes the stage, centred, the page steps back. */
+/** Lead: Wally takes the stage, centred. */
 export function Lead() {
   const { state, dispatch } = useTour()
   const on = state.mode === 'lead'

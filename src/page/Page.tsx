@@ -6,9 +6,9 @@ import './page.css'
  * Placeholder home page, as in Figma: no text, just grey blocks (840 × 656).
  * Blocks are found by `data-section`; Co-Lead gaps by `data-gap`.
  */
-export function Page({ dim }: { dim: boolean }) {
+export function Page() {
   return (
-    <main className="page" data-dim={dim ? '' : undefined}>
+    <main className="page">
       <section className="hero" data-section="hero" aria-label={blocks.hero} />
 
       <CoLeadGap id="about" />

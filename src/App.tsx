@@ -83,7 +83,7 @@ function Site() {
     <div className="site" data-mode={state.mode}>
       <Lead />
       <Guide />
-      <Page dim={state.mode === 'lead'} />
+      <Page />
       <IdleDock ref={dock} thinking={thinking} />
       <ChatPanel setThinking={setThinking} />
       {/* Screen readers hear every line Wally says, once, politely. */}
