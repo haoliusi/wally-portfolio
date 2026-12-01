@@ -3,3 +3,4 @@ dist/
 references/
 fonts/
 .claude/
+*.tsbuildinfo
