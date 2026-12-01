@@ -5,6 +5,7 @@ import { Line } from '../line/Line'
 import { GAPS } from '../page/layout'
 import { beats } from '../script'
 import { Wally } from '../wally/Wally'
+import { useGlide } from '../wally/glide'
 import { Options } from './Options'
 
 /**
@@ -28,6 +29,9 @@ export function CoLeadGap({ id }: { id: string }) {
   const beat = active ? cur : showAmbient ? ambient : undefined
 
   const ref = useRef<HTMLDivElement>(null)
+  // the tour's Wally flies in to the caption he's saying
+  const me = useRef<HTMLDivElement>(null)
+  useGlide(me, active && !!beat)
   const [seen, setSeen] = useState(false)
   useEffect(() => {
     const el = ref.current
@@ -47,7 +51,10 @@ export function CoLeadGap({ id }: { id: string }) {
     <div className="gap" data-gap={id} ref={ref}>
       {beat && (
         <div className="colead" data-active={active ? '' : undefined} {...{ [WALLY_UI]: '' }}>
-          <Wally size="inline" state={doneFor === beat.id ? (beat.pose ?? 'idle') : seen || active ? 'talking' : 'idle'} />
+          {/* on tour there is one Wally: a caption he isn't at keeps his spot empty */}
+          <div className="colead-wally" ref={me} data-away={!active && state.status === 'touring' ? '' : undefined}>
+            <Wally size="inline" state={doneFor === beat.id ? (beat.pose ?? 'idle') : seen || active ? 'talking' : 'idle'} />
+          </div>
           <div className="colead-text">
             <Line
               key={beat.id}

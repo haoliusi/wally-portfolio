@@ -3,6 +3,7 @@ import { useTour, WALLY_UI } from '../choreo/Tour'
 import { nextInStop, prevInStop, sectionEl, sectionOf } from '../choreo/model'
 import { Line } from '../line/Line'
 import { Wally } from '../wally/Wally'
+import { useGlide } from '../wally/glide'
 import { Options } from './Options'
 import { useActiveLine } from './useActiveLine'
 import { useRect } from './useRect'
@@ -29,6 +30,8 @@ function GuideRail() {
   const rect = useRect(() => sectionEl(target), [target])
 
   const box = useRef<HTMLDivElement>(null)
+  const me = useRef<HTMLDivElement>(null)
+  useGlide(me)
   const [h, setH] = useState(120)
   useLayoutEffect(() => {
     if (box.current) setH(box.current.offsetHeight)
@@ -65,7 +68,9 @@ function GuideRail() {
           </p>
           <Options key={`o${line.key}`} options={line.aside ? [] : beat.options} ready={line.done} className="guide-options" />
         </div>
-        <Wally size="inline" state={line.pose} look={line.look} />
+        <div className="guide-wally" ref={me}>
+          <Wally size="inline" state={line.pose} look={line.look} />
+        </div>
       </div>
     </>
   )

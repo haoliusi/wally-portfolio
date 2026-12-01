@@ -11,7 +11,8 @@ const more = (to: string, label = 'Tell me more'): Option => ({ label, do: 'deep
  */
 export const beats: Beat[] = [
   // ── 1 · Hello (hero) ─────────────────────────────────────────
-  // Wally greets in the middle, glides left for the second line, then hops to centre-left.
+  // Wally greets in the middle and glides left. Scrolling down, he flies to the
+  // startup caption (Co-Lead); scrolling back up brings him back here.
   {
     id: 'intro-1',
     stop: 'intro',
@@ -32,7 +33,7 @@ export const beats: Beat[] = [
     id: 'intro-3',
     stop: 'intro',
     mode: 'lead',
-    at: 'center-left',
+    at: 'left',
     advance: 'scroll',
     text: 'He designs for *growth* and *AI*. Right now at *Superhuman*.',
   },

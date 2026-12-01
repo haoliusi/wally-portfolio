@@ -1,5 +1,5 @@
 import { ui, type Mode, type Option } from '../script'
-import { beatById, firstBeat, getBeat, modeOf, nextInStop, tourStops } from './model'
+import { beatById, beatsOf, firstBeat, getBeat, modeOf, nextInStop, prevInStop, tourStops } from './model'
 
 /**
  * Tour state machine.
@@ -34,6 +34,8 @@ export interface State {
 export type Event =
   | { type: 'option'; option: Option }
   | { type: 'next' }
+  /** The visitor scrolled back up: Wally goes back to the line before. */
+  | { type: 'prev' }
   | { type: 'demote' }
   | { type: 'skip' }
   | { type: 'resume'; at: string | undefined }
@@ -108,6 +110,16 @@ function next(s: State): State {
   return { ...s, status: 'done', mode: 'idle', aside: null }
 }
 
+function prev(s: State): State {
+  const cur = getBeat(s.beat)
+  const p = prevInStop(cur)
+  if (p) return play(s, p.id)
+  const i = s.route.indexOf(cur.stop)
+  const stop = i > 0 ? s.route[i - 1] : undefined
+  const last = stop && beatsOf(stop).filter((b) => !b.branch).pop()
+  return last ? play(s, last.id) : s
+}
+
 export function reducer(s: State, e: Event): State {
   switch (e.type) {
     case 'option': {
@@ -131,6 +143,8 @@ export function reducer(s: State, e: Event): State {
     }
     case 'next':
       return next(s)
+    case 'prev':
+      return prev(s)
     case 'demote':
       if (s.mode === 'lead') return { ...s, mode: 'guide' }
       return s

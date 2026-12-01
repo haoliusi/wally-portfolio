@@ -24,7 +24,6 @@
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  animation: fade-in 0.5s var(--ease) both;
 }
 .lead-unit {
   position: absolute;
@@ -52,23 +51,8 @@
   align-items: flex-start;
   text-align: left;
 }
-/* gliding left is smooth; moving to centre-left is a small hop */
-.lead-wally {
-  animation: hop 0.9s var(--ease) both;
-}
-.lead[data-at='center'] .lead-wally,
-.lead[data-at='left'] .lead-wally {
-  animation: none;
-}
-@keyframes hop {
-  40% {
-    transform: translateY(-18px);
-  }
-  70% {
-    transform: translateY(2px);
-  }
-}
 .lead-line {
+  animation: fade-in 0.5s var(--ease) both;
   max-width: 640px;
   font-size: 28px;
   line-height: normal;
@@ -174,6 +158,12 @@
   align-items: center;
   justify-content: center;
   padding: 40px 16px;
+}
+.colead-wally[data-away] {
+  visibility: hidden;
+}
+.colead[data-active] {
+  animation: none; /* Wally flies in; the words ink in */
 }
 .colead {
   position: relative;
@@ -416,7 +406,6 @@
   .colead,
   .dock,
   .chat,
-  .lead-wally,
   .spotlight {
     animation: none !important;
   }

@@ -67,7 +67,7 @@ export function Tour({ children }: { children: ReactNode }) {
   // ── The visitor scrolls: Wally steps back, or (Co-Lead) follows them into the next block ──
   useEffect(
     () =>
-      onUserScroll(() => {
+      onUserScroll((dir) => {
         const s = ref.current
         if (busy.current || s.chat || s.mode === 'idle') return
         const dispatch = (e: Event) => {
@@ -75,13 +75,21 @@ export function Tour({ children }: { children: ReactNode }) {
           send(e)
         }
         const b = getBeat(s.beat)
-        // a beat that moves on by itself: scrolling just moves it on sooner
-        if (b.advance !== undefined && s.mode !== 'colead') return dispatch({ type: 'next' })
-        if (s.mode === 'lead') return dispatch({ type: 'demote' })
         const vh = window.innerHeight
+        // a beat that moves on by itself: scrolling down moves it on sooner
+        if (b.advance !== undefined && s.mode !== 'colead') {
+          if (dir > 0) dispatch({ type: 'next' })
+          return
+        }
+        if (s.mode === 'lead') return dispatch({ type: 'demote' })
         if (s.mode === 'guide') return
-        // Co-Lead: scrolling is how the visitor moves on
+        // Co-Lead: scrolling is how the visitor moves on — or back
         const gap = gapOf(b, GAPS)
+        if (dir < 0) {
+          const g = gapEl(gap)?.getBoundingClientRect()
+          if (g && g.top + g.height / 2 > vh * 0.7) dispatch({ type: 'prev' })
+          return
+        }
         const sec = gap === 'end' ? null : sectionEl(gap)?.getBoundingClientRect()
         if (sec && sec.top < vh * 0.5 && sec.bottom > vh * 0.3) dispatch({ type: 'next' })
       }),

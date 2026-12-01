@@ -1,8 +1,9 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useTour, WALLY_UI } from '../choreo/Tour'
 import { Line } from '../line/Line'
 import { ui } from '../script'
 import { Wally } from '../wally/Wally'
+import { useGlide } from '../wally/glide'
 import { Options } from './Options'
 import { useActiveLine } from './useActiveLine'
 
@@ -16,6 +17,8 @@ export function Lead() {
 
 function LeadStage({ hold }: { hold: () => void }) {
   const line = useActiveLine()
+  const me = useRef<HTMLDivElement>(null)
+  useGlide(me)
   const { beat, done } = line
 
   // Beats with `advance` move on by themselves (see Tour). Otherwise Lead is a
@@ -29,8 +32,7 @@ function LeadStage({ hold }: { hold: () => void }) {
   return (
     <div className="lead" data-at={beat.at ?? 'center'} {...{ [WALLY_UI]: '' }}>
       <div className="lead-unit">
-        {/* keyed by spot: each move replays the little hop */}
-        <div className="lead-wally" key={beat.at ?? 'center'}>
+        <div className="lead-wally" ref={me}>
           <Wally size="lead" state={line.pose} />
         </div>
         <Line key={line.key} className="lead-line" text={line.text} rush={line.rush || line.done} onDone={line.onDone} />

@@ -9,9 +9,13 @@ export const activity = { lastScroll: 0, lastAny: performance.now() }
 
 const SCROLL_KEYS = new Set(['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' '])
 
-type Fn = () => void
+/** 1 = towards the bottom of the page, -1 = back up, 0 = can't tell. */
+export type Dir = 1 | -1 | 0
+type Fn = (dir: Dir) => void
 const scrollers = new Set<Fn>()
-/** Called on every visitor-initiated scroll gesture. */
+const UP_KEYS = new Set(['PageUp', 'ArrowUp', 'Home'])
+const sign = (n: number): Dir => (n > 0 ? 1 : n < 0 ? -1 : 0)
+/** Called on every visitor-initiated scroll gesture, with its direction. */
 export const onUserScroll = (fn: Fn) => {
   scrollers.add(fn)
   return () => void scrollers.delete(fn)
@@ -21,26 +25,39 @@ let installed = false
 export function installActivity() {
   if (installed) return
   installed = true
-  const user = () => {
+  const user = (dir: Dir) => {
     activity.lastScroll = activity.lastAny = performance.now()
-    scrollers.forEach((f) => f())
+    scrollers.forEach((f) => f(dir))
   }
+  let touchY = 0
+  let lastY = window.scrollY
   const any = () => {
     activity.lastAny = performance.now()
   }
-  window.addEventListener('wheel', user, { passive: true })
-  window.addEventListener('touchmove', user, { passive: true })
+  window.addEventListener('wheel', (e) => user(sign(e.deltaY)), { passive: true })
+  window.addEventListener('touchstart', (e) => void (touchY = e.touches[0]?.clientY ?? 0), { passive: true })
+  window.addEventListener(
+    'touchmove',
+    (e) => {
+      const y = e.touches[0]?.clientY ?? touchY
+      user(sign(touchY - y)) // finger moving up = page scrolling down
+      touchY = y
+    },
+    { passive: true },
+  )
   window.addEventListener('keydown', (e) => {
     any()
     const t = e.target as Element | null
     if (t?.closest('input, textarea, select, button, [contenteditable]')) return
-    if (SCROLL_KEYS.has(e.key)) user()
+    if (SCROLL_KEYS.has(e.key)) user(UP_KEYS.has(e.key) || (e.key === ' ' && e.shiftKey) ? -1 : 1)
   })
   // the scroll itself keeps arriving after the wheel / keypress (momentum, smooth keys)
   window.addEventListener(
     'scroll',
     () => {
-      if (performance.now() - activity.lastScroll < 250) user()
+      const dir = sign(window.scrollY - lastY)
+      lastY = window.scrollY
+      if (performance.now() - activity.lastScroll < 250) user(dir)
     },
     { passive: true },
   )
